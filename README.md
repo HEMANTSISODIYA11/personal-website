@@ -42,3 +42,7 @@ Details: [docs/adding-content.md](docs/adding-content.md).
 Design rationale and architecture decisions:
 [docs/specs/2026-07-24-portfolio-design.md](docs/specs/2026-07-24-portfolio-design.md).
 Deployment pipeline and DNS: [docs/deployment.md](docs/deployment.md).
+
+---
+
+Live at [hemantsinghsisodiya.com](https://hemantsinghsisodiya.com) since July 2026.
