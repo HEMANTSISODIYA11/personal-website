@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hemantsinghsisodiya.com
 
-## Getting Started
+Personal portfolio of **Hemant Singh Sisodiya** — software engineer.
+Live at [hemantsinghsisodiya.com](https://hemantsinghsisodiya.com).
 
-First, run the development server:
+Built with Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · MDX.
+Fully statically generated; deployed on Vercel.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev              # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+pnpm exec vitest run  # unit tests (content layer)
+pnpm build            # production build — every route must be static
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Writing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All content lives in [`content/`](content/) — no component code involved:
 
-## Learn More
+- **Blog post** → copy [`content/blog/example-post.mdx`](content/blog/example-post.mdx), set `draft: false`. Filename = URL slug.
+- **Video** → append an entry to [`content/videos.ts`](content/videos.ts).
+- **Bio / experience / skills / socials** → edit [`content/profile.ts`](content/profile.ts).
 
-To learn more about Next.js, take a look at the following resources:
+Details: [docs/adding-content.md](docs/adding-content.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project map
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | Purpose |
+| --- | --- |
+| `content/` | All site content (posts, videos, profile) |
+| `src/lib/` | Content-access layer — the only code that knows where content lives |
+| `src/components/ui/` | Design-system primitives |
+| `src/components/sections/` | Page sections (hero, timeline, lists…) |
+| `src/app/` | Routes, SEO (sitemap/robots/RSS), theming |
+| `docs/` | Design spec, content guide, deployment guide |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Design rationale and architecture decisions:
+[docs/specs/2026-07-24-portfolio-design.md](docs/specs/2026-07-24-portfolio-design.md).
+Deployment pipeline and DNS: [docs/deployment.md](docs/deployment.md).

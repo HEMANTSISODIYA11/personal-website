@@ -1,26 +1,106 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
+/*
+ * Design tokens — the single place the site's look is defined.
+ * Components use semantic utilities (bg-surface, text-muted, …) generated
+ * from these variables; they never hard-code colors.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f7f8; /* cool porcelain */
+  --surface: #ffffff;
+  --ink: #16181d; /* blue-black */
+  --muted: #5c6470;
+  --line: #e3e6ea;
+  --accent: #3b4fe4; /* ultramarine */
+  --accent-ink: #ffffff;
+  --accent-soft: #e9ecfd;
 }
+
+[data-theme="dark"] {
+  --bg: #14161b;
+  --surface: #1b1e25;
+  --ink: #e8eaef;
+  --muted: #9aa1ad;
+  --line: #2a2e37;
+  --accent: #93a2ff; /* periwinkle — readable on dark */
+  --accent-ink: #14161b;
+  --accent-soft: #232840;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-newsreader), georgia, serif;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: background-color 150ms ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Focus visibility — keyboard users always know where they are. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Status dot pulse — the hero's one animation. Removed for reduced motion. */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.status-dot {
+  animation: pulse-dot 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Syntax highlighting: rehype-pretty-code emits both light and dark Shiki
+ * themes; show the one matching the active site theme.
+ */
+[data-theme="dark"] code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+}
+
+[data-theme="dark"] pre[data-theme*=" "] {
+  background-color: var(--shiki-dark-bg);
+}
+
+pre {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
 }
