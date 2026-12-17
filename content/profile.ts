@@ -7,10 +7,10 @@
 
 export const site = {
   name: "Hemant Singh Sisodiya",
-  role: "Software Engineer",
+  role: "Backend Software Engineer",
   url: "https://hemantsinghsisodiya.com",
   description:
-    "Software engineer building backend systems and infrastructure — distributed systems, data pipelines, and platforms that hold under load.",
+    "Backend software engineer at Keychain building AI agent orchestration, developer platforms and distributed services.",
   locale: "en_US",
 } as const;
 
@@ -22,15 +22,15 @@ export const socials = {
 } as const;
 
 export const hero = {
-  headline: "Software engineer for the systems nobody sees — until they fail.",
+  headline: "I build backend systems that run workflows.",
   intro:
-    "I build backend platforms and infrastructure: authentication that holds at 1.4M requests/min, data pipelines that migrate live customer PII, and the monitoring that keeps it all honest.",
+    "At Keychain, I build software that engineers use to ship software. My agent orchestration platform runs more than 20 workflows, from implementing features to fixing bugs. Previously, I built financial onboarding systems at Navi.",
   /** The signature "readout strip" — monitoring-style stats about a career. */
   readout: [
     { label: "shipping since", value: "2023" },
     { label: "logins sustained", value: "450K/min" },
-    { label: "MTTR", value: "15 min" },
-    { label: "infra saved", value: "$44K/mo" },
+    { label: "agent workflows", value: "20+" },
+    { label: "daily onboardings", value: "150K+" },
   ],
 } as const;
 
@@ -46,14 +46,14 @@ export interface Experience {
 export const experience: Experience[] = [
   {
     company: "Keychain",
-    role: "Software Engineer",
+    role: "Software Development Engineer II",
     start: "Aug 2025",
     end: null,
     summary:
-      "Platform and infrastructure engineering — search, data replication, observability, and the internal developer platform.",
+      "Backend engineering on the platform team. I build agent workflows and the services developers use to manage applications and data.",
     highlights: [
-      "Led the Algolia → Typesense search migration, cutting infrastructure costs by $40K/month.",
-      "Built monitoring and alerting across Java, Python, and Node.js services, AWS, and Kubernetes — reducing MTTR to 15 minutes.",
+      "Built a configurable agent orchestration platform supporting 20+ workflows, including feature implementation and bug fixes. Integrated OpenCode for execution and evaluated prompts with an LLM judge.",
+      "Built an incident responder that investigates Sentry and PagerDuty alerts, recommends fixes and opens pull requests.",
       "Designed a self-hosted data-migration platform on PeerDB, replacing AWS DMS for PostgreSQL replication with DDL sync — 40% faster syncs, $4K/month saved.",
       "Led development of the internal developer platform: onboarding/offboarding, app config management, database sync pipelines, and JIT database access — contributing to SOC 2 compliance.",
       "Built a rate-limiting service on Envoy Gateway with configurable per-route limits.",
@@ -116,7 +116,7 @@ export interface SkillGroup {
 export const skills: SkillGroup[] = [
   {
     title: "Languages",
-    items: ["Java", "Kotlin", "Go", "Python", "C++", "TypeScript", "Terraform"],
+    items: ["Java", "Kotlin", "Python", "C++", "TypeScript"],
   },
   {
     title: "Backend & Data",
