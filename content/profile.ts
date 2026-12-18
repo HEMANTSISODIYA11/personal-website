@@ -24,7 +24,7 @@ export const socials = {
 export const hero = {
   headline: "I build backend systems that run workflows.",
   intro:
-    "At Keychain, I build software that engineers use to ship software. My agent orchestration platform runs 30+ engineering workflows, from implementing features to fixing bugs. Previously, I built financial onboarding systems at Navi.",
+    "At Keychain, I build software that engineers use to ship software. My AI agent orchestration platform runs 30+ engineering workflows, from implementing features to fixing bugs. Previously, I built financial onboarding systems at Navi.",
   /** The signature "readout strip" — monitoring-style stats about a career. */
   readout: [
     { label: "shipping since", value: "2023" },
@@ -50,15 +50,15 @@ export const experience: Experience[] = [
     start: "Aug 2025",
     end: null,
     summary:
-      "Backend engineering on the platform team. I build agent workflows and the services developers use to manage applications and data.",
+      "Backend engineering on the platform team. I build AI agent workflows and the services developers use to manage applications and data.",
     highlights: [
-      "Built a configurable agent orchestration platform supporting 30+ workflows, including feature implementation and bug fixes. Integrated OpenCode for execution and evaluated prompts with an LLM judge.",
+      "Architected a configurable AI agent orchestration platform for 30+ engineering workflows spanning automated feature implementation and bug fixes, using Temporal for execution, OpenCode as the agent harness, and LLM-as-a-judge prompt evaluations.",
+      "Developed an AI-powered incident responder service that correlates Sentry and PagerDuty alerts, performs root cause analysis with over 80% accuracy, recommends remediation, and opens pull requests with proposed fixes.",
+      "Automated AI-powered pull request reviews across 60 repositories, achieving over 90% accuracy in detecting code issues.",
       "Led the migration from Algolia to Typesense, saving $40,000 per year while maintaining low-latency search.",
-      "Built an incident responder that investigates Sentry and PagerDuty alerts, recommends fixes and opens pull requests.",
-      "Designed a self-hosted data-migration platform on PeerDB, replacing AWS DMS for PostgreSQL replication with DDL sync — 40% lower sync latency and $4,000 saved per month.",
+      "Designed a self-hosted PostgreSQL change data capture platform using PeerDB and a custom SNS connector, replacing AWS DMS — 40% lower sync latency and $4,000 saved per month, with selective search reindexing and cache invalidation.",
       "Led development of the internal developer platform: onboarding/offboarding, app config management, database sync pipelines, and JIT database access — contributing to SOC 2 compliance.",
-      "Built a rate-limiting service on Envoy Gateway with configurable per-route limits.",
-      "Built a CDC pipeline (self-hosted PeerDB + custom SNS connector) enabling selective reindexing and intelligent cache invalidation.",
+      "Implemented alerting and incident escalation workflows across Java, Python, and Node.js services using Prometheus, Loki, and PagerDuty, reducing mean time to recovery (MTTR) to 15 minutes.",
       "Integrated FingerprintJS with Cloudflare to auto-block malicious IPs, sharply reducing scraping and abusive traffic.",
     ],
   },
@@ -70,11 +70,11 @@ export const experience: Experience[] = [
     summary:
       "Core platform work behind the Navi app — login, orchestration, server-driven UI, and PII security at scale.",
     highlights: [
-      "Maintained Navi's complete login system — 450K login requests/min, securely authenticating 1.4M requests/min across services.",
+      "Maintained Navi's central login platform — 450K login requests/min, securely authenticating 1.4M requests/min across services.",
       "Built a low-code orchestration framework powering 16 user journeys and 150K+ daily new-user onboardings.",
       "Built a server-driven screen platform enabling 300+ dynamic screens across app modules, reducing reliance on native code.",
       "Implemented a PII tokenization system (20K reads / 5K writes per second) and migrated all customer PII onto it.",
-      "Shipped a personalized nudge platform driving a 70% customer-retention rate for bill payments.",
+      "Engineered a personalized nudge platform delivering automated financial reminders, achieving a 70% customer-retention rate for bill payments.",
       "Engineered datasource orchestration handling the same traffic with 70% fewer resources.",
       "Built config unit-test auto-generation, cutting overall testing time by 60%.",
       "Recognized with the Navi Spearhead award — top performer, Oct '24 quarter.",
@@ -117,7 +117,7 @@ export interface SkillGroup {
 export const skills: SkillGroup[] = [
   {
     title: "Languages",
-    items: ["Java", "Kotlin", "Python", "C++", "TypeScript"],
+    items: ["Java", "Kotlin", "Python", "C++", "C"],
   },
   {
     title: "Backend & Data",
@@ -129,7 +129,6 @@ export const skills: SkillGroup[] = [
       "MySQL",
       "ScyllaDB",
       "PostgreSQL",
-      "Apache Airflow",
       "Docker",
     ],
   },
