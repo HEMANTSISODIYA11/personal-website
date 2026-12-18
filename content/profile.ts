@@ -24,12 +24,12 @@ export const socials = {
 export const hero = {
   headline: "I build backend systems that run workflows.",
   intro:
-    "At Keychain, I build software that engineers use to ship software. My agent orchestration platform runs more than 20 workflows, from implementing features to fixing bugs. Previously, I built financial onboarding systems at Navi.",
+    "At Keychain, I build software that engineers use to ship software. My agent orchestration platform runs 30+ engineering workflows, from implementing features to fixing bugs. Previously, I built financial onboarding systems at Navi.",
   /** The signature "readout strip" — monitoring-style stats about a career. */
   readout: [
     { label: "shipping since", value: "2023" },
     { label: "logins sustained", value: "450K/min" },
-    { label: "agent workflows", value: "20+" },
+    { label: "agent workflows", value: "30+" },
     { label: "daily onboardings", value: "150K+" },
   ],
 } as const;
@@ -52,9 +52,10 @@ export const experience: Experience[] = [
     summary:
       "Backend engineering on the platform team. I build agent workflows and the services developers use to manage applications and data.",
     highlights: [
-      "Built a configurable agent orchestration platform supporting 20+ workflows, including feature implementation and bug fixes. Integrated OpenCode for execution and evaluated prompts with an LLM judge.",
+      "Built a configurable agent orchestration platform supporting 30+ workflows, including feature implementation and bug fixes. Integrated OpenCode for execution and evaluated prompts with an LLM judge.",
+      "Led the migration from Algolia to Typesense, saving $40,000 per year while maintaining low-latency search.",
       "Built an incident responder that investigates Sentry and PagerDuty alerts, recommends fixes and opens pull requests.",
-      "Designed a self-hosted data-migration platform on PeerDB, replacing AWS DMS for PostgreSQL replication with DDL sync — 40% faster syncs, $4K/month saved.",
+      "Designed a self-hosted data-migration platform on PeerDB, replacing AWS DMS for PostgreSQL replication with DDL sync — 40% lower sync latency and $4,000 saved per month.",
       "Led development of the internal developer platform: onboarding/offboarding, app config management, database sync pipelines, and JIT database access — contributing to SOC 2 compliance.",
       "Built a rate-limiting service on Envoy Gateway with configurable per-route limits.",
       "Built a CDC pipeline (self-hosted PeerDB + custom SNS connector) enabling selective reindexing and intelligent cache invalidation.",
@@ -63,7 +64,7 @@ export const experience: Experience[] = [
   },
   {
     company: "Navi Technologies",
-    role: "Software Engineer",
+    role: "Software Development Engineer II",
     start: "Jul 2023",
     end: "Aug 2025",
     summary:
